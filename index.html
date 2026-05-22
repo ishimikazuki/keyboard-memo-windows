@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyboard Memo — Windows & Chrome ショートカット手帖</title>
+<meta name="description" content="Windows 11 と Google Chrome for Windows のショートカットを頻度順に整理した実用小冊子。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe9dd;
+  --paper-deep:#e6dfcf;
+  --paper-soft:#f7f2e7;
+  --ink:#161311;
+  --ink-soft:#3a342f;
+  --ink-mute:#8a7f72;
+  --ink-faint:#bcb09f;
+  --rule:#1a1714;
+  --rule-soft:#c9bfac;
+  --vermilion:#cc3d1b;
+  --saffron:#c8821c;
+  --indigo:#2b4666;
+  --graphite:#5a544c;
+  --shadow-key: 0 1px 0 #b9ad97, 0 2px 0 #b9ad97, inset 0 1px 0 rgba(255,255,255,0.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans JP', -apple-system, sans-serif;
+  font-weight:400;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.55;
+  font-feature-settings:"palt";
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(rgba(0,0,0,0.018) 1px, transparent 1px),
+    radial-gradient(rgba(0,0,0,0.012) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 1px;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.06  0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity:.45;
+  mix-blend-mode:multiply;
+}
+.frame{max-width:1240px;margin:0 auto;padding:28px 36px 120px;position:relative;z-index:2}
+.colophon{
+  display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;
+  border-bottom:1.5px solid var(--rule);font-family:'IBM Plex Mono', monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+}
+.colophon .left,.colophon .right{display:flex;gap:24px;flex-wrap:wrap}
+.dot{display:inline-block;width:7px;height:7px;border:1px solid var(--vermilion);border-radius:50%;margin-right:8px}
+.masthead{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;padding:44px 0 34px;border-bottom:3px double var(--rule)}
+h1{
+  font-family:'Fraunces','Instrument Serif',serif;font-size:clamp(72px,14vw,188px);
+  line-height:.76;font-weight:300;letter-spacing:0;color:var(--ink);
+}
+h1 .nonItal{font-style:normal} h1 .amp{color:var(--vermilion)}
+.deck{
+  align-self:end;text-align:right;font-size:18px;font-weight:400;line-height:1.9;color:var(--ink-soft);
+  max-width:420px;margin-left:auto;padding-bottom:14px;
+}
+.deck .label{
+  display:block;font-family:'IBM Plex Mono', monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--vermilion);margin-bottom:12px;
+}
+.subhead{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);padding:18px 0;gap:18px}
+.subhead .col{border-left:1px solid var(--rule-soft);padding-left:14px}
+.subhead strong{display:block;font-family:'IBM Plex Mono', monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:4px}
+.subhead em{font-style:normal;font-size:14px;font-weight:500}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.legend .item{padding:18px 16px;border-right:1px solid var(--rule-soft);min-height:112px}
+.legend .item:last-child{border-right:0}
+.tag{font-family:'IBM Plex Mono', monospace;font-size:12px;font-weight:600;letter-spacing:.12em;display:block;margin-bottom:8px}
+.tag.s{color:var(--vermilion)}.tag.a{color:var(--saffron)}.tag.b{color:var(--indigo)}.tag.c{color:var(--graphite)}
+.tier-name{display:block;font-family:'Instrument Serif',serif;font-size:25px;line-height:1.1;margin-bottom:6px}
+.tier-desc{display:block;font-size:12px;color:var(--ink-soft);line-height:1.65}
+.ribbon{
+  position:sticky;top:0;z-index:50;background:var(--paper);margin:0 -36px;padding:10px 36px;
+  border-bottom:1px solid var(--rule);font-family:'IBM Plex Mono', monospace;font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;flex-wrap:wrap;
+}
+.ribbon::before{
+  content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;
+  background-image:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);opacity:.25;
+}
+.ribbon a{color:var(--ink-soft);text-decoration:none;padding:6px 14px;border-right:.5px solid var(--rule-soft);transition:color .15s,background .15s}
+.ribbon a:first-of-type{border-left:.5px solid var(--rule-soft)}.ribbon a:hover{color:var(--vermilion);background:var(--paper-soft)}
+.ribbon a.section{color:var(--ink);font-weight:600}.ribbon .arrow{color:var(--vermilion);padding:0 8px}
+.chapter{padding-top:54px}
+.chapter-head{display:grid;grid-template-columns:120px 1fr 290px;gap:26px;align-items:end;padding-bottom:22px;border-bottom:2px solid var(--rule)}
+.chapter-head .number{font-family:'Instrument Serif',serif;font-size:104px;line-height:.75;color:var(--vermilion);font-style:italic}
+.chapter-head .title{font-family:'Instrument Serif',serif;font-size:46px;line-height:1.05}
+.chapter-head .title .sub{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:8px}
+.chapter-head .meta{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;line-height:1.7;color:var(--ink-soft);text-align:right}
+.tier{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--rule);padding:28px 0 34px}
+.tier-rail{padding-right:24px;border-right:1px solid var(--rule-soft)}
+.glyph{font-family:'Instrument Serif',serif;font-size:84px;line-height:.8;display:block}
+.tier.s .glyph{color:var(--vermilion)}.tier.a .glyph{color:var(--saffron)}.tier.b .glyph{color:var(--indigo)}.tier.c .glyph{color:var(--graphite)}
+.tier-rail .label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-top:16px;color:var(--ink-mute)}
+.tier-rail .desc{display:block;font-size:13px;line-height:1.6;margin-top:8px;color:var(--ink-soft)}
+.tier-rail .count{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:18px;color:var(--ink-faint)}
+.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding-left:28px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:40px;padding:8px 0;border-bottom:.5px solid rgba(26,23,20,.16)}
+.row:nth-last-child(-n+2){border-bottom:0}.row .desc{font-size:14px;color:var(--ink);line-height:1.35}
+.row .num{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-faint);letter-spacing:.1em;min-width:26px;display:inline-block;margin-right:4px;vertical-align:middle}
+.keys{display:inline-flex;gap:4px;align-items:center;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+kbd{
+  display:inline-flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:500;
+  font-size:11px;background:linear-gradient(180deg,#fdfaf2 0%,#f1ebdc 100%);color:var(--ink);
+  border:1px solid #aea394;border-radius:4px;padding:3px 7px;min-width:22px;height:22px;
+  box-shadow:var(--shadow-key);letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+kbd.sym{font-family:'IBM Plex Sans JP',sans-serif;font-weight:600}
+.sep,.or{font-family:'IBM Plex Mono',monospace;color:var(--ink-faint);font-size:10px;margin:0 1px}.or{font-size:9px;color:var(--ink-mute);letter-spacing:.12em;text-transform:uppercase;margin:0 4px}
+.divider{text-align:center;padding:80px 0 60px;font-family:'Instrument Serif',serif;font-style:italic;font-size:28px;color:var(--ink-soft);letter-spacing:0}
+.divider::before,.divider::after{content:"";display:block;width:60px;height:1px;background:var(--rule);margin:24px auto}.divider::after{background:var(--vermilion);width:40px;height:2px}
+footer{
+  margin-top:100px;padding-top:28px;border-top:1.5px solid var(--rule);display:flex;justify-content:space-between;gap:18px;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);
+}
+footer .heart{color:var(--vermilion)}
+@media (max-width:880px){
+  .frame{padding:20px 18px 80px}.ribbon{margin:0 -18px;padding:8px 18px}.masthead{grid-template-columns:1fr;gap:18px}.deck{text-align:left;max-width:none;margin-left:0;padding-bottom:0}
+  .subhead{grid-template-columns:1fr 1fr;gap:18px 12px}.legend{grid-template-columns:1fr 1fr}
+  .chapter-head{grid-template-columns:auto 1fr;gap:16px}.chapter-head .number{font-size:64px}.chapter-head .title{font-size:34px}.chapter-head .meta{display:none}
+  .tier{grid-template-columns:1fr;padding:24px 0 28px}.tier-rail{display:flex;align-items:baseline;gap:18px;border-right:0;border-bottom:.5px solid var(--rule-soft);padding:0 0 14px}
+  .glyph{font-size:64px}.tier-rail .label,.tier-rail .desc,.tier-rail .count{margin-top:0}.tier-rail .desc{flex:1}
+  .shortcuts{grid-template-columns:1fr;padding-left:0;padding-top:14px}.row{flex-direction:column;align-items:flex-start;gap:8px}.row:nth-last-child(-n+2){border-bottom:.5px solid rgba(26,23,20,.16)}.row:last-child{border-bottom:0}
+  footer{flex-direction:column}
+}
+@media (max-width:480px){
+  .colophon{font-size:9px}.colophon .left,.colophon .right{gap:12px}.legend{grid-template-columns:1fr}.legend .item{border-right:0;border-bottom:1px solid var(--rule-soft);min-height:auto}
+  .subhead{grid-template-columns:1fr}.ribbon a{padding:6px 9px}.tier-rail{display:block}.tier-rail .desc,.tier-rail .count{margin-top:8px}
+}
+@media print{body{background:white}body::before,.ribbon{display:none}}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="colophon">
+    <div class="left">
+      <span><span class="dot"></span>Vol. 01W</span>
+      <span>Issued 2026.05</span>
+      <span>Edition: かーくん</span>
+    </div>
+    <div class="right">
+      <span>For Daily Operators</span>
+      <span>—</span>
+      <span>Read Twice ◯</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <h1><span class="nonItal">Keyboard</span><br>Memo<span class="amp">.</span></h1>
+    <p class="deck">
+      <span class="label">Windows Field Guide / 2026</span>
+      毎日の指先を、すこしだけ早く。<br>
+      Windows 11 と Google Chrome の<br>
+      ショートカットを頻度順に整理した、<br>
+      おそろしく実用的な小冊子。
+    </p>
+  </header>
+
+  <div class="subhead">
+    <div class="col"><strong>Chapter I.</strong><em>Windows / システム全般</em></div>
+    <div class="col"><strong>Chapter II.</strong><em>Google Chrome / ブラウザ操作</em></div>
+    <div class="col"><strong>Tiers</strong><em>S / A / B / C 4段階</em></div>
+    <div class="col"><strong>Total</strong><em>110 shortcuts</em></div>
+  </div>
+
+  <div class="legend">
+    <div class="item"><span class="tag s">S.</span><span class="tier-name">Daily Essentials</span><span class="tier-desc">毎日無意識に手が動く、絶対に覚えるべきもの</span></div>
+    <div class="item"><span class="tag a">A.</span><span class="tier-name">Speed Boosters</span><span class="tier-desc">覚えると体感が変わる、効率の主戦力</span></div>
+    <div class="item"><span class="tag b">B.</span><span class="tier-name">Situational</span><span class="tier-desc">場面が来たときに「あって良かった」となるもの</span></div>
+    <div class="item"><span class="tag c">C.</span><span class="tier-name">Power Trivia</span><span class="tier-desc">知っていれば差がつく、隠し味的な操作</span></div>
+  </div>
+
+  <nav class="ribbon">
+    <a href="#windows" class="section">I. Windows</a>
+    <a href="#windows-s">— S</a>
+    <a href="#windows-a">A</a>
+    <a href="#windows-b">B</a>
+    <a href="#windows-c">C</a>
+    <span class="arrow">→</span>
+    <a href="#chrome" class="section">II. Chrome</a>
+    <a href="#chrome-s">— S</a>
+    <a href="#chrome-a">A</a>
+    <a href="#chrome-b">B</a>
+    <a href="#chrome-c">C</a>
+  </nav>
+
+  <main id="app"></main>
+
+  <footer>
+    <div>End of Memo &nbsp;◯</div>
+    <div>printed for <span class="heart">かーくん</span> with care</div>
+    <div>2026 / Vol. 01W</div>
+  </footer>
+</div>
+
+<script>
+const chapters = [
+  {
+    id:"windows", number:"I.", title:"Windows の基本動作", sub:"Chapter One — Operating System",
+    meta:["記号凡例","Ctrl Control  Alt Alternate","Win Windows  Shift Shift"],
+    tiers:[
+      {id:"windows-s", mark:"S", label:"Daily Essentials", desc:"無意識に手が動くべき、最重要セット", items:[
+        ["コピー",["Ctrl","C"]],["ペースト",["Ctrl","V"]],["カット",["Ctrl","X"]],["元に戻す",["Ctrl","Z"]],
+        ["やり直し",["Ctrl","Y"]],["すべて選択",["Ctrl","A"]],["保存",["Ctrl","S"]],["ページ内検索",["Ctrl","F"]],
+        ["アプリ / ウィンドウ切替",["Alt","Tab"]],["ウィンドウを閉じる",["Alt","F4"]],["画面をロック",["Win","L"]],["検索を開く",["Win","S"]],
+        ["スクショ（範囲）",["Win","Shift","S"]],["タスクマネージャー",["Ctrl","Shift","Esc"]]
+      ]},
+      {id:"windows-a", mark:"A", label:"Speed Boosters", desc:"覚えれば体感が一段速くなる", items:[
+        ["新規ウィンドウ / 書類",["Ctrl","N"]],["ファイルを開く",["Ctrl","O"]],["印刷",["Ctrl","P"]],["エクスプローラー",["Win","E"]],
+        ["設定を開く",["Win","I"]],["クイックリンクメニュー",["Win","X"]],["ファイル名を指定して実行",["Win","R"]],["通知センター",["Win","N"]],
+        ["クイック設定",["Win","A"]],["タスクビュー",["Win","Tab"]],["仮想デスクトップ作成",["Win","Ctrl","D"]],["仮想デスクトップ移動",["Win","Ctrl","←","/","→"]],
+        ["ウィンドウを左右にスナップ",["Win","←","/","→"]],["すべて最小化",["Win","M"]],["デスクトップ表示",["Win","D"]],["入力言語の切替",["Win","Space"]]
+      ]},
+      {id:"windows-b", mark:"B", label:"Situational", desc:"場面に応じて武器になるカード", items:[
+        ["選択ファイルをリネーム",["F2"]],["削除",["Delete"]],["完全削除",["Shift","Delete"]],["プロパティを開く",["Alt","Enter"]],
+        ["新規フォルダー",["Ctrl","Shift","N"]],["アドレスバーへ",["Alt","D"]],["更新",["F5"]],["表示モード切替",["Win","P"]],
+        ["クリップボード履歴",["Win","V"]],["音声入力",["Win","H"]],["拡大鏡を開く",["Win","+"]],["アクティブウィンドウ最小化",["Win","↓"]],
+        ["アクティブウィンドウ最大化",["Win","↑"]],["別モニターへ移動",["Win","Shift","←","/","→"]],["タスクバーのアプリ起動",["Win","1","〜","9"]],["コンテキストメニュー",["Shift","F10"]]
+      ]},
+      {id:"windows-c", mark:"C", label:"Power Trivia", desc:"差がつく裏技と特殊操作", items:[
+        ["スタートメニュー",["Ctrl","Esc"]],["ウィンドウメニュー",["Alt","Space"]],["開いた順にウィンドウ切替",["Alt","Esc"]],["セキュリティ画面",["Ctrl","Alt","Delete"]],
+        ["グラフィックドライバー再起動",["Win","Ctrl","Shift","B"]],["全画面スクショを保存",["Win","PrtScn"]],["画面全体をクリップボードへ",["PrtScn"]],["アクティブウィンドウを撮影",["Alt","PrtScn"]],
+        ["ゲームバー",["Win","G"]],["アクセシビリティ設定",["Win","U"]],["ナレーター切替",["Win","Ctrl","Enter"]],["カラー フィルター切替",["Win","Ctrl","C"]],
+        ["高コントラスト切替",["Left Alt","Left Shift","PrtScn"]],["タスクバーにフォーカス",["Win","T"]]
+      ]}
+    ]
+  },
+  {
+    id:"chrome", number:"II.", title:"Google Chrome の操作", sub:"Chapter Two — Web Browser",
+    meta:["適用範囲","Windows 上の Chrome","主要 Chromium 系ブラウザも概ね同様"],
+    tiers:[
+      {id:"chrome-s", mark:"S", label:"Daily Essentials", desc:"タブを制する者がブラウジングを制す", items:[
+        ["新しいタブ",["Ctrl","T"]],["タブを閉じる",["Ctrl","W"]],["閉じたタブを復元",["Ctrl","Shift","T"]],["アドレスバーへ",["Ctrl","L"]],
+        ["ページ内検索",["Ctrl","F"]],["次のタブ",["Ctrl","Tab"]],["前のタブ",["Ctrl","Shift","Tab"]],["指定番号のタブへ",["Ctrl","1","〜","8"]],
+        ["一番右のタブへ",["Ctrl","9"]],["ページ更新",["Ctrl","R"]],["戻る",["Alt","←"]],["進む",["Alt","→"]]
+      ]},
+      {id:"chrome-a", mark:"A", label:"Speed Boosters", desc:"ブラウジングを 2 倍速にする操作群", items:[
+        ["新しいウィンドウ",["Ctrl","N"]],["シークレットウィンドウ",["Ctrl","Shift","N"]],["ブックマーク追加",["Ctrl","D"]],["ブックマークバー切替",["Ctrl","Shift","B"]],
+        ["履歴を開く",["Ctrl","H"]],["ダウンロード一覧",["Ctrl","J"]],["スーパーリロード（キャッシュ無視）",["Ctrl","Shift","R"]],["ズームイン",["Ctrl","+"]],
+        ["ズームアウト",["Ctrl","-"]],["ズームをリセット",["Ctrl","0"]],["リンクを背面の新規タブで開く",["Ctrl","Click"]],["リンクを前面の新規タブで開く",["Ctrl","Shift","Click"]],
+        ["下方向に 1 画面スクロール",["Space"]],["上方向に 1 画面スクロール",["Shift","Space"]]
+      ]},
+      {id:"chrome-b", mark:"B", label:"Situational", desc:"エンジニアやヘビーユーザーの常備武器", items:[
+        ["デベロッパーツール",["Ctrl","Shift","I"]],["JavaScript コンソール",["Ctrl","Shift","J"]],["ページソースを表示",["Ctrl","U"]],["ページを保存",["Ctrl","S"]],
+        ["印刷",["Ctrl","P"]],["全画面",["F11"]],["ページ先頭 / 末尾へ",["Home","/","End"]],["次の検索結果へ",["Ctrl","G"]],
+        ["前の検索結果へ",["Ctrl","Shift","G"]],["読み込みを停止",["Esc"]],["フォーカスを次へ",["Tab"]],["フォーカスを前へ",["Shift","Tab"]]
+      ]},
+      {id:"chrome-c", mark:"C", label:"Power Trivia", desc:"通好みの隠し操作たち", items:[
+        ["ブックマーク管理",["Ctrl","Shift","O"]],["設定を開く",["Alt","E","then","S"]],["履歴データの削除画面",["Ctrl","Shift","Delete"]],["プロファイル切替",["Ctrl","Shift","M"]],
+        ["ホームへ移動",["Alt","Home"]],["新規タブで検索を開く",["入力後","Alt","Enter"]],["アドレスバーから検索強制",["Ctrl","K"]],["タブを左／右に移動",["Ctrl","Shift","PgUp","/","PgDn"]],
+        ["タブグループに追加（メニュー）",["右 Click","then","G"]],["選択テキストで検索",["右 Click","then","S"]],["キャレットブラウジング切替",["F7"]],["Chrome タスクマネージャー",["Shift","Esc"]]
+      ]}
+    ]
+  }
+];
+
+const tierClass = {S:"s", A:"a", B:"b", C:"c"};
+let counter = 1;
+
+function keyMarkup(parts){
+  let html = "";
+  let suppressPlus = false;
+  parts.forEach((part, index) => {
+    if(part === "/" || part === "〜"){
+      html += `<span class="or">${part}</span>`;
+      suppressPlus = true;
+      return;
+    }
+    if(part === "then"){
+      html += `<span class="sep">→</span>`;
+      suppressPlus = true;
+      return;
+    }
+    if(index > 0 && !suppressPlus) html += '<span class="sep">+</span>';
+    if(part === "入力後"){
+      html += '<span class="or">入力後</span>';
+      suppressPlus = false;
+      return;
+    }
+    const klass = /Click/.test(part) ? ' class="sym"' : "";
+    html += `<kbd${klass}>${part}</kbd>`;
+    suppressPlus = false;
+  });
+  return html;
+}
+
+function render(){
+  const app = document.querySelector("#app");
+  app.innerHTML = chapters.map((chapter, chapterIndex) => `
+    ${chapterIndex === 1 ? '<div class="divider">— Intermission —</div>' : ''}
+    <section class="chapter" id="${chapter.id}">
+      <div class="chapter-head">
+        <div class="number">${chapter.number}</div>
+        <div class="title"><span class="sub">${chapter.sub}</span>${chapter.title}</div>
+        <div class="meta"><b>${chapter.meta[0]}</b><br>${chapter.meta[1]}<br>${chapter.meta[2]}</div>
+      </div>
+      ${chapter.tiers.map((tier) => `
+        <div class="tier ${tierClass[tier.mark]}" id="${tier.id}">
+          <div class="tier-rail">
+            <span class="glyph">${tier.mark}</span>
+            <span class="label">${tier.label}</span>
+            <span class="desc">${tier.desc}</span>
+            <span class="count">${tier.items.length} items</span>
+          </div>
+          <div class="shortcuts">
+            ${tier.items.map((item) => `
+              <div class="row">
+                <span class="desc"><span class="num">${String(counter++).padStart(2,"0")}</span>${item[0]}</span>
+                <span class="keys">${keyMarkup(item[1])}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </section>
+  `).join("");
+}
+render();
+</script>
+</body>
+</html>
